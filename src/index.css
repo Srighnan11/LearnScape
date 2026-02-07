@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 100% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 252 56% 57%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 250 95% 59%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 250 95% 90%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 263 83% 58%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 263 83% 58%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 263 83% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image: radial-gradient(circle at 30% 10%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                      radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 40%);
+  }
+
+  .dark body {
+    background-image: radial-gradient(circle at 30% 10%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                      radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+  }
+}
+
+@layer components {
+  .quiz-card {
+    @apply relative overflow-hidden bg-card rounded-2xl p-6 shadow-lg border border-accent/20 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] hover:border-accent/40;
+  }
+  
+  .quiz-option {
+    @apply relative block w-full p-4 rounded-xl border border-muted text-left transition-all duration-200 hover:bg-accent/10 hover:border-accent cursor-pointer hover:scale-[1.01] hover:shadow-md;
+  }
+  
+  .quiz-option.correct {
+    @apply bg-quiz-correct/10 border-quiz-correct text-quiz-correct hover:bg-quiz-correct/20;
+  }
+  
+  .quiz-option.incorrect {
+    @apply bg-quiz-incorrect/10 border-quiz-incorrect text-quiz-incorrect hover:bg-quiz-incorrect/20;
+  }
+  
+  .quiz-option.selected {
+    @apply border-quiz-neutral bg-quiz-neutral/10 hover:bg-quiz-neutral/20;
+  }
+  
+  .subject-card {
+    @apply relative overflow-hidden rounded-xl p-6 transition-all duration-300 cursor-pointer shadow-md hover:shadow-lg hover:scale-[1.02] hover:bg-accent/5;
+  }
+  
+  .progress-bar {
+    @apply h-2 rounded-full bg-muted overflow-hidden;
+  }
+  
+  .progress-value {
+    @apply h-full rounded-full bg-quiz-primary transition-all duration-500;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium transition-all duration-200 hover:scale-105;
+  }
+  
+  .badge-primary {
+    @apply bg-quiz-primary/10 text-quiz-primary hover:bg-quiz-primary/20;
+  }
+  
+  .badge-secondary {
+    @apply bg-quiz-secondary/10 text-quiz-secondary hover:bg-quiz-secondary/20;
+  }
+
+  .glass-card {
+    @apply backdrop-blur-md bg-card/80 border border-border/50 transition-all duration-300 hover:bg-card/90 hover:shadow-lg hover:scale-[1.01];
+  }
+
+  /* New hover effects for navigation and buttons */
+  .nav-link {
+    @apply transition-all duration-200 hover:text-primary hover:scale-105;
+  }
+
+  .btn-primary {
+    @apply transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-primary/20;
+  }
+
+  .btn-secondary {
+    @apply transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-secondary/20;
+  }
+
+  /* Hover effects for interactive elements */
+  .interactive-card {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:bg-accent/5;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-200 hover:-translate-y-1;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/20;
+  }
+
+  /* Custom hover effects for specific elements */
+  .menu-item {
+    @apply transition-all duration-200 hover:bg-accent/10 hover:scale-[1.02];
+  }
+
+  .action-button {
+    @apply transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-primary/20;
+  }
+
+  /* Hover effects for links */
+  .link-hover {
+    @apply transition-colors duration-200 hover:text-primary;
+  }
+
+  /* Hover effects for icons */
+  .icon-hover {
+    @apply transition-all duration-200 hover:scale-110 hover:text-primary;
+  }
+}
